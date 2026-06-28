@@ -1,0 +1,136 @@
+\documentclass[12pt, a4paper]{report}
+
+%----------------------------------------------------------------------------------------
+%	REQUIRED PACKAGES & CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo} 
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=1.5in,
+    right=1.0in,
+    top=1.0in,
+    bottom=1.0in
+}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath, amssymb, textcomp, amsfonts, mathtools}
+
+% Algorithms
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Plots and Diagrams
+\usepackage{pgfplots}  
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, patterns}
+
+% Bibliography (IEEE Style)
+\usepackage[backend=biber, style=ieee]{biblatex}
+\addbibresource{References.bib}
+
+\usepackage{emptypage}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdftitle={Enhancing Blockchain Reliability Using Convolutional Neural Networks for Transaction Failure Classification},
+    pdfauthor={Suhel Baig}
+}
+\usepackage{cleveref}
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+
+%----------------------------------------------------------------------------------------
+%	DOCUMENT STRUCTURE
+%----------------------------------------------------------------------------------------
+\begin{document}
+\sloppy
+
+% Front Matter Page Numbering (Roman)
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% 1. Title Page
+\input{frontmatter/titlepage.tex}
+
+% 2. Authorship, Certificate & Acknowledgement
+\input{frontmatter/declaration.tex}
+\input{frontmatter/certificate.tex}
+\input{frontmatter/acknowledgement.tex}
+
+% 3. Abstract
+\input{frontmatter/abstract.tex}
+
+% 4. Table of Contents & Lists
+\pagestyle{plain}
+\tableofcontents
+\cleardoublepage
+\begingroup
+\let\cleardoublepage\relax
+\let\clearpage\relax
+\listoftables
+\vspace{1.5em}
+\listofalgorithms
+\endgroup
+\cleardoublepage
+\listoffigures
+
+% 5. Lists of Abbreviations & Symbols
+\input{frontmatter/abbreviations.tex}
+\input{frontmatter/symbols.tex}
+
+\cleardoublepage
+
+% Main Matter Page Numbering (Arabic)
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Setup Headers & Footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+%----------------------------------------------------------------------------------------
+%	THESIS CONTENT - CHAPTERS
+%----------------------------------------------------------------------------------------
+\include{chapters/chapter1}
+\include{chapters/chapter2} 
+\include{chapters/chapter3}
+\include{chapters/chapter4} 
+\include{chapters/chapter5} 
+
+%----------------------------------------------------------------------------------------
+%	APPENDICES
+%----------------------------------------------------------------------------------------
+\appendix
+\include{appendix/appendix}
+
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+\cleardoublepage
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}  

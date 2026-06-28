@@ -1,0 +1,28 @@
+\chapter*{List of Symbols}
+\addcontentsline{toc}{chapter}{List of Symbols}
+
+\begin{longtable}{p{3cm}p{11cm}}
+    $\mathcal{D}$ & Labeled transaction dataset\\
+    $\mathbf{x}_i$ & Feature vector representing the $i$-th transaction\\
+    $y_i$ & Ground-truth class label for the $i$-th transaction ($0$ for legitimate, $1$ for failure/fraud)\\
+    $\hat{y}_i$ & Predicted probability or label for the $i$-th transaction\\
+    $N$ & Total number of transaction records in the dataset\\
+    $d$ & Dimensionality of the transaction feature space\\
+    $\mathbf{W}^{(l)}$ & Weight matrix or kernel of the $l$-th convolutional layer\\
+    $\mathbf{b}^{(l)}$ & Bias vector of the $l$-th convolutional layer\\
+    $\mathbf{h}^{(l)}$ & Latent representation vector output from the $l$-th network layer\\
+    $\phi_i$ & 64-dimensional dense feature embedding vector extracted by the 1D-CNN\\
+    $\eta$ & Learning rate parameter for gradient boosting updates\\
+    $f_t(\mathbf{x}_i)$ & Regression tree base learner trained at iteration $t$ in XGBoost\\
+    $\Omega(f)$ & Regularization term restricting decision tree complexity\\
+    $\mathcal{L}^{(t)}$ & Regularized optimization objective function of XGBoost at iteration $t$\\
+    $x_{ij}$ & Original raw value of feature $j$ for transaction record $i$\\
+    $\tilde{x}_{ij}$ & Z-score standardized value of feature $j$ for transaction record $i$\\
+    $\mu_j$ & Arithmetic mean of feature $j$ across the dataset\\
+    $\sigma_j$ & Standard deviation of feature $j$ across the dataset\\
+    $\mathbf{x}_{\text{syn}}$ & Synthetic minority sample generated using SMOTE\\
+    $\lambda$ & Random interpolation weight parameter in the range $(0, 1)$\\
+    $\mathbf{w}_j$ & Weight vector for individual classifier layers\\
+\end{longtable}
+
+\cleardoublepage

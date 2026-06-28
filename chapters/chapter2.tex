@@ -1,0 +1,89 @@
+\chapter{Literature Review}
+\label{Chapter2}
+
+\section{Introduction}
+This chapter surveys prior research on blockchain reliability, transaction failure analysis, and machine learning-based anomaly detection. Rather than presenting studies sequentially, the review is organized thematically to highlight methodological trends, comparative performance, unresolved challenges, and the research direction motivating the proposed hybrid framework.
+
+\section{Blockchain Technology}
+Blockchain systems provide decentralized transaction validation through consensus among distributed nodes \cite{nakamoto2008bitcoin, zheng2017overview}. Ethereum extended this paradigm by introducing smart contracts and programmable state transitions \cite{buterin2014next, wood2014ethereum}. As decentralized finance and smart contract applications expanded, transaction validation became more complex, increasing the importance of monitoring failed, anomalous, or fraudulent transactions \cite{li2020survey, chen2024recent}.
+
+\section{Blockchain Transaction Failures}
+Transaction failures in Ethereum may arise from insufficient gas, contract reverts, invalid signatures, nonce inconsistencies, or consensus rejection. Such failures degrade user experience, waste network resources, and may indicate malicious behaviour. Prior security surveys emphasize that automated classification of anomalous transactions supports forensic auditing and network integrity \cite{conti2018survey, li2020survey}.
+
+Early anomaly studies employed unsupervised clustering. Pham and Lee \cite{pham2016anomaly} used K-Means and Local Outlier Factor (LOF) on Bitcoin data. Although label-free, these methods are sensitive to noise and struggle with high-dimensional non-linear structure.
+
+\section{Machine Learning Approaches}
+Supervised machine learning improved classification performance but often required manual feature engineering. Farrugia et al. \cite{farrugia2020detection} applied SVM and Random Forest to Ethereum illicit-account detection, achieving strong results but relying on domain-specific statistics. Lin et al. \cite{lin2020survey} reported that Logistic Regression and SVM are efficient yet difficult to generalize under dynamic transaction streams.
+
+Ensemble learning further improved performance. Chen et al. \cite{chen2021phishing} applied XGBoost to Ethereum phishing detection, while Chen and Guestrin \cite{chen2016xgboost} established XGBoost as an effective learner for structured tabular data. However, tree-based models alone do not automatically learn hierarchical latent representations from raw transactional vectors.
+
+\section{Deep Learning Approaches}
+\subsection{Recurrent Models}
+LSTM networks capture temporal dependencies \cite{hochreiter1997long}. Sun et al. \cite{sun2022blockchain} modelled blockchain behaviour as sequential data using LSTM, but recurrent architectures incur higher training cost and are less natural for static tabular transaction records.
+
+\subsection{Convolutional Models}
+CNNs can process reshaped tabular vectors as one-dimensional signals. Kim et al. \cite{kim2021convolutional} demonstrated automatic hierarchical feature learning for Bitcoin fraud detection. Convolutional layers reduce manual engineering but standard softmax heads may underperform on structured tabular classification tasks.
+
+\subsection{Graph Neural Networks}
+Blockchain data can be represented as graphs where addresses are nodes and transactions are edges. Weber et al. \cite{weber2019anti} applied GCNs \cite{kipf2017semi} for anti-money-laundering detection, and Li et al. \cite{li2023graph} surveyed GNN use in blockchain fraud analysis. GNNs capture relational structure but introduce graph construction overhead and latency, limiting transaction-level real-time use.
+
+\section{Hybrid CNN--XGBoost Models}
+Hybrid architectures combine representation learning with ensemble classification. Xu and Zhao \cite{xu2023cnn} proposed a CNN--XGBoost framework for financial fraud detection, using CNN embeddings as input to XGBoost. Zhang et al. \cite{zhang2023ethereum} similarly reported improved robustness on imbalanced Ethereum fraud data through hybrid deep learning. These studies motivate the present work but do not fully address Ethereum transaction failure classification under severe imbalance with systematic batch-size analysis.
+
+\section{Existing Challenges}
+Across the literature, four challenges persist:
+\begin{enumerate}
+    \item manual or heuristic feature engineering in classical pipelines;
+    \item neglect of class imbalance in several benchmark studies;
+    \item computational cost of graph-based transaction modelling; and
+    \item suboptimal classification heads in standalone deep models for tabular blockchain data.
+\end{enumerate}
+
+\section{Comparative Literature Summary}
+Table~\ref{tab:literature_comparison} summarizes representative studies. The comparison highlights differences in dataset domain, model family, reported accuracy, and principal limitations relative to the proposed framework.
+
+\begin{longtable}{p{2.4cm}p{2.0cm}p{2.2cm}p{1.5cm}p{3.2cm}}
+\caption{Comparative summary of blockchain anomaly and fraud detection literature.}
+\label{tab:literature_comparison}\\
+\toprule
+\textbf{Paper} & \textbf{Dataset} & \textbf{Model} & \textbf{Accuracy} & \textbf{Limitation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper} & \textbf{Dataset} & \textbf{Model} & \textbf{Accuracy} & \textbf{Limitation} \\
+\midrule
+\endhead
+Pham \& Lee \cite{pham2016anomaly} & Bitcoin & K-Means, LOF & Unsupervised & High false positive rate \\
+\addlinespace
+Farrugia et al. \cite{farrugia2020detection} & Ethereum & SVM, RF & 94.30\% & Manual feature engineering \\
+\addlinespace
+Chen et al. \cite{chen2021phishing} & Ethereum & XGBoost & 96.30\% & No representation learning \\
+\addlinespace
+Sun et al. \cite{sun2022blockchain} & Ethereum & LSTM & 95.60\% & Sequential overhead \\
+\addlinespace
+Kim et al. \cite{kim2021convolutional} & Bitcoin & 1D-CNN & 97.10\% & Weak classification head \\
+\addlinespace
+Weber et al. \cite{weber2019anti} & Bitcoin & GCN & 96.10\% & Graph construction cost \\
+\addlinespace
+Xu \& Zhao \cite{xu2023cnn} & Financial & CNN--XGBoost & 98.20\% & Non-Ethereum domain \\
+\addlinespace
+Zhang et al. \cite{zhang2023ethereum} & Ethereum & Hybrid DL & 97.80\% & High complexity \\
+\addlinespace
+\textbf{Proposed work} & Ethereum & 1D-CNN--XGBoost & \textbf{99.75\%} & Static dataset scope \\
+\bottomrule
+\end{longtable}
+
+Unlike prior studies, the proposed framework explicitly combines 1D-CNN representation learning, SMOTE-based imbalance handling, XGBoost classification, and batch-size sensitivity analysis on an Ethereum transaction failure dataset.
+
+\section{Research Gap}
+The literature indicates that no existing Ethereum-focused study simultaneously provides: (i) automated convolutional feature extraction, (ii) gradient-boosted classification on learned embeddings, (iii) SMOTE-aware training under severe imbalance, and (iv) systematic evaluation across batch configurations with security-oriented recall analysis. This thesis targets that intersection.
+
+\section{Research Direction}
+Based on the reviewed literature, the research direction adopted in this thesis is to develop a hybrid CNN--XGBoost pipeline that:
+\begin{itemize}
+    \item learns latent transactional embeddings without manual feature design;
+    \item applies XGBoost on CNN outputs for robust tabular decision boundaries;
+    \item mitigates imbalance through training-set SMOTE \cite{chawla2002smote, ahmed2022handling}; and
+    \item evaluates predictive performance, comparative gains, and deployment relevance on Ethereum transaction data.
+\end{itemize}
+The following chapter formalizes this methodology.

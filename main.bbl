@@ -1,0 +1,939 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{nakamoto2008bitcoin}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=1977190f018b398e43ede3de043de8ea}{%
+           family={Nakamoto},
+           familyi={N\bibinitperiod},
+           given={Satoshi},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{fullhash}{1977190f018b398e43ede3de043de8ea}
+      \strng{fullhashraw}{1977190f018b398e43ede3de043de8ea}
+      \strng{bibnamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorbibnamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authornamehash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorfullhash}{1977190f018b398e43ede3de043de8ea}
+      \strng{authorfullhashraw}{1977190f018b398e43ede3de043de8ea}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Decentralized Business Review}
+      \field{title}{Bitcoin: A peer-to-peer electronic cash system}
+      \field{year}{2008}
+      \field{pages}{21260}
+      \range{pages}{1}
+    \endentry
+    \entry{zheng2017overview}{inproceedings}{}{}
+      \name{author}{5}{}{%
+        {{hash=94aeb96f7bbdfa5f304dc958ab7f265c}{%
+           family={Zheng},
+           familyi={Z\bibinitperiod},
+           given={Zibin},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=20dea8da0e1742aac08e1ca28e0aa7e7}{%
+           family={Xie},
+           familyi={X\bibinitperiod},
+           given={Shaobin},
+           giveni={S\bibinitperiod}}}%
+        {{hash=9fb597350639b80513a8134bb1ba6504}{%
+           family={Dai},
+           familyi={D\bibinitperiod},
+           given={Hongning},
+           giveni={H\bibinitperiod}}}%
+        {{hash=3cd0ebc9a46c36ceb086385f0a9b3df4}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xiangping},
+           giveni={X\bibinitperiod}}}%
+        {{hash=356e7b7c2a63b9a13bc494bb2b58e7ed}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Huaimin},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{7167798026dee376319381ec60b4dd1a}
+      \strng{fullhash}{4ab766dc79d02336893ba660e43a6daf}
+      \strng{fullhashraw}{4ab766dc79d02336893ba660e43a6daf}
+      \strng{bibnamehash}{4ab766dc79d02336893ba660e43a6daf}
+      \strng{authorbibnamehash}{4ab766dc79d02336893ba660e43a6daf}
+      \strng{authornamehash}{7167798026dee376319381ec60b4dd1a}
+      \strng{authorfullhash}{4ab766dc79d02336893ba660e43a6daf}
+      \strng{authorfullhashraw}{4ab766dc79d02336893ba660e43a6daf}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2017 IEEE International Congress on Big Data (BigData Congress)}
+      \field{title}{An overview of blockchain technology: Architecture, consensus, and future trends}
+      \field{year}{2017}
+      \field{pages}{557\bibrangedash 564}
+      \range{pages}{8}
+    \endentry
+    \entry{buterin2014next}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{hash=850981945102d0f671b6762173c8988a}{%
+           family={Buterin},
+           familyi={B\bibinitperiod},
+           given={Vitalik},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{fullhash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{fullhashraw}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{bibnamehash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{authorbibnamehash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{authornamehash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{authorfullhash}{fa265b80691610b5092f93ae4a80f9b7}
+      \strng{authorfullhashraw}{fa265b80691610b5092f93ae4a80f9b7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{white paper}
+      \field{number}{37}
+      \field{title}{A next-generation smart contract and decentralized application platform}
+      \field{volume}{3}
+      \field{year}{2014}
+      \field{pages}{1\bibrangedash 40}
+      \range{pages}{40}
+    \endentry
+    \entry{wood2014ethereum}{report}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{hash=9f252fbc7b8ff3c128b3e8dd806afa9b}{%
+           family={Wood},
+           familyi={W\bibinitperiod},
+           given={Gavin},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Ethereum Yellow Paper}%
+      }
+      \strng{namehash}{713106a1fabbc4eb5980da24f67aad17}
+      \strng{fullhash}{713106a1fabbc4eb5980da24f67aad17}
+      \strng{fullhashraw}{713106a1fabbc4eb5980da24f67aad17}
+      \strng{bibnamehash}{713106a1fabbc4eb5980da24f67aad17}
+      \strng{authorbibnamehash}{713106a1fabbc4eb5980da24f67aad17}
+      \strng{authornamehash}{713106a1fabbc4eb5980da24f67aad17}
+      \strng{authorfullhash}{713106a1fabbc4eb5980da24f67aad17}
+      \strng{authorfullhashraw}{713106a1fabbc4eb5980da24f67aad17}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Ethereum: A secure decentralised generalised transaction ledger}
+      \field{type}{techreport}
+      \field{year}{2014}
+    \endentry
+    \entry{conti2018survey}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=c1c6cc37d38b38f6ff327e1eabebda0c}{%
+           family={Conti},
+           familyi={C\bibinitperiod},
+           given={Mauro},
+           giveni={M\bibinitperiod}}}%
+        {{hash=0f15cc2434ddc8fd11af763235d9b220}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={E\bibnamedelima Sandeep},
+           giveni={E\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=e9b71d9d3d8d3ee28ffef2739e158cf5}{%
+           family={Lal},
+           familyi={L\bibinitperiod},
+           given={Chhagan},
+           giveni={C\bibinitperiod}}}%
+        {{hash=78b8606e24499f04cd0f22372ed9f96f}{%
+           family={Ruj},
+           familyi={R\bibinitperiod},
+           given={Sushmita},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{f76c922563f5a06d305f93bb414e1320}
+      \strng{fullhash}{54b48b9e49d1a2fb31fcf2135834ef3b}
+      \strng{fullhashraw}{54b48b9e49d1a2fb31fcf2135834ef3b}
+      \strng{bibnamehash}{54b48b9e49d1a2fb31fcf2135834ef3b}
+      \strng{authorbibnamehash}{54b48b9e49d1a2fb31fcf2135834ef3b}
+      \strng{authornamehash}{f76c922563f5a06d305f93bb414e1320}
+      \strng{authorfullhash}{54b48b9e49d1a2fb31fcf2135834ef3b}
+      \strng{authorfullhashraw}{54b48b9e49d1a2fb31fcf2135834ef3b}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Communications Surveys \& Tutorials}
+      \field{number}{4}
+      \field{title}{A survey on security and privacy issues of bitcoin}
+      \field{volume}{20}
+      \field{year}{2018}
+      \field{pages}{3416\bibrangedash 3452}
+      \range{pages}{37}
+    \endentry
+    \entry{chen2024recent}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=42f6181eb67b9a39e475722f47481a53}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Rui},
+           giveni={R\bibinitperiod}}}%
+        {{hash=96641b60b95eb223b3df53d9263f63ff}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Ying},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{a931c120492eecd9399b0db4f25b7e38}
+      \strng{fullhash}{a931c120492eecd9399b0db4f25b7e38}
+      \strng{fullhashraw}{a931c120492eecd9399b0db4f25b7e38}
+      \strng{bibnamehash}{a931c120492eecd9399b0db4f25b7e38}
+      \strng{authorbibnamehash}{a931c120492eecd9399b0db4f25b7e38}
+      \strng{authornamehash}{a931c120492eecd9399b0db4f25b7e38}
+      \strng{authorfullhash}{a931c120492eecd9399b0db4f25b7e38}
+      \strng{authorfullhashraw}{a931c120492eecd9399b0db4f25b7e38}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{Recent advances in blockchain security and fraud detection using artificial intelligence}
+      \field{volume}{12}
+      \field{year}{2024}
+      \field{pages}{22341\bibrangedash 22365}
+      \range{pages}{25}
+    \endentry
+    \entry{li2020survey}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=852cf7810e768fd04fb98c724c4500dc}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Xiaoli},
+           giveni={X\bibinitperiod}}}%
+        {{hash=a6cd330d65a61e5776df47ea793c79e3}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Peng},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b240c653612b8157a41dd4282347398a}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Ting},
+           giveni={T\bibinitperiod}}}%
+        {{hash=7d405dc8c3ba97bdd21d7ea41fcd9b3b}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Xiapu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=dacdef3c319c3d5bf8e78a6cfa56435d}{%
+           family={Wen},
+           familyi={W\bibinitperiod},
+           given={Qiaoyan},
+           giveni={Q\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{7a89ccee0bef3c022ed4d90fcddfbbc9}
+      \strng{fullhash}{85386fc4fcf12590b1a341bfeee53d9e}
+      \strng{fullhashraw}{85386fc4fcf12590b1a341bfeee53d9e}
+      \strng{bibnamehash}{85386fc4fcf12590b1a341bfeee53d9e}
+      \strng{authorbibnamehash}{85386fc4fcf12590b1a341bfeee53d9e}
+      \strng{authornamehash}{7a89ccee0bef3c022ed4d90fcddfbbc9}
+      \strng{authorfullhash}{85386fc4fcf12590b1a341bfeee53d9e}
+      \strng{authorfullhashraw}{85386fc4fcf12590b1a341bfeee53d9e}
+      \field{extraname}{1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Future Generation Computer Systems}
+      \field{title}{A survey on the security of blockchain systems}
+      \field{volume}{107}
+      \field{year}{2020}
+      \field{pages}{841\bibrangedash 853}
+      \range{pages}{13}
+    \endentry
+    \entry{ahmed2022handling}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=64e73acbafa5c9887dd1d5bf6d412588}{%
+           family={Ahmed},
+           familyi={A\bibinitperiod},
+           given={Mohamed},
+           giveni={M\bibinitperiod}}}%
+        {{hash=39b82dc82daa9e6d107f6dc7c6882a26}{%
+           family={Aljahdali},
+           familyi={A\bibinitperiod},
+           given={Sultan},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{6fa0df597d38fb09e3bef39835469e1c}
+      \strng{fullhash}{6fa0df597d38fb09e3bef39835469e1c}
+      \strng{fullhashraw}{6fa0df597d38fb09e3bef39835469e1c}
+      \strng{bibnamehash}{6fa0df597d38fb09e3bef39835469e1c}
+      \strng{authorbibnamehash}{6fa0df597d38fb09e3bef39835469e1c}
+      \strng{authornamehash}{6fa0df597d38fb09e3bef39835469e1c}
+      \strng{authorfullhash}{6fa0df597d38fb09e3bef39835469e1c}
+      \strng{authorfullhashraw}{6fa0df597d38fb09e3bef39835469e1c}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Applied Soft Computing}
+      \field{title}{Handling imbalanced blockchain transaction data using deep oversampling techniques}
+      \field{volume}{122}
+      \field{year}{2022}
+      \field{pages}{108845}
+      \range{pages}{1}
+    \endentry
+    \entry{li2023graph}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=69690ab2bd77bc07641440bfce8362cd}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Haibo},
+           giveni={H\bibinitperiod}}}%
+        {{hash=94aeb96f7bbdfa5f304dc958ab7f265c}{%
+           family={Zheng},
+           familyi={Z\bibinitperiod},
+           given={Zibin},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=cb32d16276e91a27c281179edf207f9e}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Shi},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {ACM New York, NY, USA}%
+      }
+      \strng{namehash}{357db6e332e19b6c413daf8ab451e3c8}
+      \strng{fullhash}{009594c095473ed8581193bbe53fc060}
+      \strng{fullhashraw}{009594c095473ed8581193bbe53fc060}
+      \strng{bibnamehash}{009594c095473ed8581193bbe53fc060}
+      \strng{authorbibnamehash}{009594c095473ed8581193bbe53fc060}
+      \strng{authornamehash}{357db6e332e19b6c413daf8ab451e3c8}
+      \strng{authorfullhash}{009594c095473ed8581193bbe53fc060}
+      \strng{authorfullhashraw}{009594c095473ed8581193bbe53fc060}
+      \field{extraname}{2}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ACM Computing Surveys}
+      \field{number}{2}
+      \field{title}{Graph neural networks for blockchain fraud detection: A survey}
+      \field{volume}{56}
+      \field{year}{2023}
+      \field{pages}{1\bibrangedash 36}
+      \range{pages}{36}
+    \endentry
+    \entry{kim2021convolutional}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=20b4de09eb2c0f6fbdf0febbafea948d}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={S},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1a48868d4b7e2996a44219cbaef3fb20}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={H},
+           giveni={H\bibinitperiod}}}%
+        {{hash=c685a7447d2052c8903b186952173d24}{%
+           family={Shim},
+           familyi={S\bibinitperiod},
+           given={S},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {MDPI}%
+      }
+      \strng{namehash}{91829915b952758f10b3175ba92115a5}
+      \strng{fullhash}{ab3cb67e34945217bd36c20fdcca7c3f}
+      \strng{fullhashraw}{ab3cb67e34945217bd36c20fdcca7c3f}
+      \strng{bibnamehash}{ab3cb67e34945217bd36c20fdcca7c3f}
+      \strng{authorbibnamehash}{ab3cb67e34945217bd36c20fdcca7c3f}
+      \strng{authornamehash}{91829915b952758f10b3175ba92115a5}
+      \strng{authorfullhash}{ab3cb67e34945217bd36c20fdcca7c3f}
+      \strng{authorfullhashraw}{ab3cb67e34945217bd36c20fdcca7c3f}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Applied Sciences}
+      \field{number}{14}
+      \field{title}{Convolutional neural network based fraud detection in blockchain transaction systems}
+      \field{volume}{11}
+      \field{year}{2021}
+      \field{pages}{6253}
+      \range{pages}{1}
+    \endentry
+    \entry{chen2016xgboost}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=48461ccdf50ba5a54e29a354aa734c0b}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Tianqi},
+           giveni={T\bibinitperiod}}}%
+        {{hash=c9ab8ac486d7f85ac914b1a8e51e512b}{%
+           family={Guestrin},
+           familyi={G\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{fullhash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{fullhashraw}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{bibnamehash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{authorbibnamehash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{authornamehash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{authorfullhash}{f79ceb030bcf791e5521f87ac6ada03b}
+      \strng{authorfullhashraw}{f79ceb030bcf791e5521f87ac6ada03b}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}
+      \field{title}{XGBoost: A scalable tree boosting system}
+      \field{year}{2016}
+      \field{pages}{785\bibrangedash 794}
+      \range{pages}{10}
+    \endentry
+    \entry{xu2023cnn}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=c7dee722d149af6f7addccc7e0efd927}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Teng},
+           giveni={T\bibinitperiod}}}%
+        {{hash=b24161b430375d9f0dc7d88a0db2093c}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Min},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{a6ab943a6f883dead71c45eccb26944f}
+      \strng{fullhash}{a6ab943a6f883dead71c45eccb26944f}
+      \strng{fullhashraw}{a6ab943a6f883dead71c45eccb26944f}
+      \strng{bibnamehash}{a6ab943a6f883dead71c45eccb26944f}
+      \strng{authorbibnamehash}{a6ab943a6f883dead71c45eccb26944f}
+      \strng{authornamehash}{a6ab943a6f883dead71c45eccb26944f}
+      \strng{authorfullhash}{a6ab943a6f883dead71c45eccb26944f}
+      \strng{authorfullhashraw}{a6ab943a6f883dead71c45eccb26944f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Knowledge-Based Systems}
+      \field{title}{Cnn-xgboost hybrid framework for financial fraud detection}
+      \field{volume}{266}
+      \field{year}{2023}
+      \field{pages}{110400}
+      \range{pages}{1}
+    \endentry
+    \entry{zhang2023ethereum}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=1f26f664835ac6c347db22001b657f1a}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Y},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=d54334745e5a0b56a24e9d644566f3e4}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={X},
+           giveni={X\bibinitperiod}}}%
+        {{hash=407c5a2a5c558481236131480f6e8312}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={P},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{3c1307f04a2326d8574987ac3a9ef4db}
+      \strng{fullhash}{d6c0cd9fa03d66af0b2ad3f5aa797a7d}
+      \strng{fullhashraw}{d6c0cd9fa03d66af0b2ad3f5aa797a7d}
+      \strng{bibnamehash}{d6c0cd9fa03d66af0b2ad3f5aa797a7d}
+      \strng{authorbibnamehash}{d6c0cd9fa03d66af0b2ad3f5aa797a7d}
+      \strng{authornamehash}{3c1307f04a2326d8574987ac3a9ef4db}
+      \strng{authorfullhash}{d6c0cd9fa03d66af0b2ad3f5aa797a7d}
+      \strng{authorfullhashraw}{d6c0cd9fa03d66af0b2ad3f5aa797a7d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Expert Systems with Applications}
+      \field{title}{Ethereum transaction fraud detection using hybrid deep learning models}
+      \field{volume}{213}
+      \field{year}{2023}
+      \field{pages}{118956}
+      \range{pages}{1}
+    \endentry
+    \entry{chawla2002smote}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=07f6b2699d3cab07b3a5b04353899cba}{%
+           family={Chawla},
+           familyi={C\bibinitperiod},
+           given={Nitesh\bibnamedelima V},
+           giveni={N\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=07156c210eaf004bb9d8ec5b07f02d55}{%
+           family={Bowyer},
+           familyi={B\bibinitperiod},
+           given={Kevin\bibnamedelima W},
+           giveni={K\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=3f083c041520d8fa6be3faa597476d15}{%
+           family={Hall},
+           familyi={H\bibinitperiod},
+           given={Lawrence\bibnamedelima O},
+           giveni={L\bibinitperiod\bibinitdelim O\bibinitperiod}}}%
+        {{hash=7cf2422c92b85e461acc6dd47fdb3ba8}{%
+           family={Kegelmeyer},
+           familyi={K\bibinitperiod},
+           given={W\bibnamedelima Philip},
+           giveni={W\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{6bcc313fb25bc61f74b62ca709ae4b05}
+      \strng{fullhash}{c8dfb87590a41f2f9294282b456dede4}
+      \strng{fullhashraw}{c8dfb87590a41f2f9294282b456dede4}
+      \strng{bibnamehash}{c8dfb87590a41f2f9294282b456dede4}
+      \strng{authorbibnamehash}{c8dfb87590a41f2f9294282b456dede4}
+      \strng{authornamehash}{6bcc313fb25bc61f74b62ca709ae4b05}
+      \strng{authorfullhash}{c8dfb87590a41f2f9294282b456dede4}
+      \strng{authorfullhashraw}{c8dfb87590a41f2f9294282b456dede4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of artificial intelligence research}
+      \field{title}{SMOTE: synthetic minority over-sampling technique}
+      \field{volume}{16}
+      \field{year}{2002}
+      \field{pages}{321\bibrangedash 357}
+      \range{pages}{37}
+    \endentry
+    \entry{pham2016anomaly}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5666f1d0069a32f97e599455ae4d5137}{%
+           family={Pham},
+           familyi={P\bibinitperiod},
+           given={T},
+           giveni={T\bibinitperiod}}}%
+        {{hash=aa5a7c8780167efaa3ed45566a0806a0}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={S},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{385d13103b54dabeae5a46edc92d94f1}
+      \strng{fullhash}{385d13103b54dabeae5a46edc92d94f1}
+      \strng{fullhashraw}{385d13103b54dabeae5a46edc92d94f1}
+      \strng{bibnamehash}{385d13103b54dabeae5a46edc92d94f1}
+      \strng{authorbibnamehash}{385d13103b54dabeae5a46edc92d94f1}
+      \strng{authornamehash}{385d13103b54dabeae5a46edc92d94f1}
+      \strng{authorfullhash}{385d13103b54dabeae5a46edc92d94f1}
+      \strng{authorfullhashraw}{385d13103b54dabeae5a46edc92d94f1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:1611.03941}
+      \field{title}{Anomaly detection in bitcoin network using unsupervised learning methods}
+      \field{year}{2016}
+    \endentry
+    \entry{farrugia2020detection}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=e6dfe1f5e0f582f188094dde08554bc0}{%
+           family={Farrugia},
+           familyi={F\bibinitperiod},
+           given={Steve},
+           giveni={S\bibinitperiod}}}%
+        {{hash=051c094aad00e76e821f9ea6a055c177}{%
+           family={Ellul},
+           familyi={E\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod}}}%
+        {{hash=449b29887bb66438bce3ebd341797c4c}{%
+           family={Azzopardi},
+           familyi={A\bibinitperiod},
+           given={George},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{782556643812bc4455566b9909a76e87}
+      \strng{fullhash}{0b5e3f3067ce51d8e6ab809538b49324}
+      \strng{fullhashraw}{0b5e3f3067ce51d8e6ab809538b49324}
+      \strng{bibnamehash}{0b5e3f3067ce51d8e6ab809538b49324}
+      \strng{authorbibnamehash}{0b5e3f3067ce51d8e6ab809538b49324}
+      \strng{authornamehash}{782556643812bc4455566b9909a76e87}
+      \strng{authorfullhash}{0b5e3f3067ce51d8e6ab809538b49324}
+      \strng{authorfullhashraw}{0b5e3f3067ce51d8e6ab809538b49324}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Expert Systems with Applications}
+      \field{title}{Detection of illicit accounts over the ethereum blockchain}
+      \field{volume}{150}
+      \field{year}{2020}
+      \field{pages}{113318}
+      \range{pages}{1}
+    \endentry
+    \entry{lin2020survey}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=1e11c1782fbe2e1e59408f9818dd16d6}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Wen-Chuan},
+           giveni={W\bibinithyphendelim C\bibinitperiod}}}%
+        {{hash=aa5bbe1755c12dbf3df72371c08af9d7}{%
+           family={Tsai},
+           familyi={T\bibinitperiod},
+           given={Chih-Fong},
+           giveni={C\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=7c88501bbe9bea63324420d97c6b60ef}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Ya-Han},
+           giveni={Y\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=1e833af2fd973a5c61c834547d7f76ee}{%
+           family={Jhang},
+           familyi={J\bibinitperiod},
+           given={Ji-Sian},
+           giveni={J\bibinithyphendelim S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{ee912828dd5d1c04ac51c11d8ac29029}
+      \strng{fullhash}{0b6721255f93cc84ccd3eaef8ec368a7}
+      \strng{fullhashraw}{0b6721255f93cc84ccd3eaef8ec368a7}
+      \strng{bibnamehash}{0b6721255f93cc84ccd3eaef8ec368a7}
+      \strng{authorbibnamehash}{0b6721255f93cc84ccd3eaef8ec368a7}
+      \strng{authornamehash}{ee912828dd5d1c04ac51c11d8ac29029}
+      \strng{authorfullhash}{0b6721255f93cc84ccd3eaef8ec368a7}
+      \strng{authorfullhashraw}{0b6721255f93cc84ccd3eaef8ec368a7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{A survey of blockchain security and fraud detection using machine learning techniques}
+      \field{volume}{8}
+      \field{year}{2020}
+      \field{pages}{150923\bibrangedash 150946}
+      \range{pages}{24}
+    \endentry
+    \entry{chen2021phishing}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=35dc3f6af5f050688c0a18383d7804a1}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Ling},
+           giveni={L\bibinitperiod}}}%
+        {{hash=f9e17283f3e97cf2431a719cb4f08d50}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Jiali},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d16056932a393b93367a5223974b55f6}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Ying},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=7452c150beb69c13261e180be3d720ea}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jing\bibnamedelima Post-SMOTE},
+           giveni={J\bibinitperiod\bibinitdelim P\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=5623099ea3ce60e7b5786cee02fd9427}{%
+           family={Xie},
+           familyi={X\bibinitperiod},
+           given={Feng},
+           giveni={F\bibinitperiod}}}%
+        {{hash=94aeb96f7bbdfa5f304dc958ab7f265c}{%
+           family={Zheng},
+           familyi={Z\bibinitperiod},
+           given={Zibin},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {ACM New York, NY, USA}%
+      }
+      \strng{namehash}{24c6361f1013885e577c8303b69279e8}
+      \strng{fullhash}{75e734d8a3ccaac4785f47124197dbea}
+      \strng{fullhashraw}{75e734d8a3ccaac4785f47124197dbea}
+      \strng{bibnamehash}{75e734d8a3ccaac4785f47124197dbea}
+      \strng{authorbibnamehash}{75e734d8a3ccaac4785f47124197dbea}
+      \strng{authornamehash}{24c6361f1013885e577c8303b69279e8}
+      \strng{authorfullhash}{75e734d8a3ccaac4785f47124197dbea}
+      \strng{authorfullhashraw}{75e734d8a3ccaac4785f47124197dbea}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ACM Transactions on Internet Technology (TOIT)}
+      \field{number}{1}
+      \field{title}{Phishing scams detection in ethereum transaction network}
+      \field{volume}{21}
+      \field{year}{2021}
+      \field{pages}{1\bibrangedash 16}
+      \range{pages}{16}
+    \endentry
+    \entry{hochreiter1997long}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=41b31e29fb2bdbf9f5c9c1b0d5b3e815}{%
+           family={Hochreiter},
+           familyi={H\bibinitperiod},
+           given={Sepp},
+           giveni={S\bibinitperiod}}}%
+        {{hash=288bdbcfe1b91ad7484d7a24f74f99ed}{%
+           family={Schmidhuber},
+           familyi={S\bibinitperiod},
+           given={Jürgen},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {MIT Press}%
+      }
+      \strng{namehash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{fullhash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{fullhashraw}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{bibnamehash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{authorbibnamehash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{authornamehash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{authorfullhash}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \strng{authorfullhashraw}{4c2e1e2e1ac91e1df9d4f7b85ebe39b4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Neural Computation}
+      \field{number}{8}
+      \field{title}{Long short-term memory}
+      \field{volume}{9}
+      \field{year}{1997}
+      \field{pages}{1735\bibrangedash 1780}
+      \range{pages}{46}
+    \endentry
+    \entry{sun2022blockchain}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=17b6a43f5598c7efd897f9d254090fdd}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=9dec12bff2c5f8a5d447090dd5c89c0f}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Jian},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f90fa099ce585c3d1d009abdb2ccf07c}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{a3fba728653ba3d86c488decf1214c47}
+      \strng{fullhash}{f58b5c2e71ae0721bced03b5805aeba4}
+      \strng{fullhashraw}{f58b5c2e71ae0721bced03b5805aeba4}
+      \strng{bibnamehash}{f58b5c2e71ae0721bced03b5805aeba4}
+      \strng{authorbibnamehash}{f58b5c2e71ae0721bced03b5805aeba4}
+      \strng{authornamehash}{a3fba728653ba3d86c488decf1214c47}
+      \strng{authorfullhash}{f58b5c2e71ae0721bced03b5805aeba4}
+      \strng{authorfullhashraw}{f58b5c2e71ae0721bced03b5805aeba4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Future Generation Computer Systems}
+      \field{title}{Blockchain-based fraud detection: A deep learning approach}
+      \field{volume}{131}
+      \field{year}{2022}
+      \field{pages}{15\bibrangedash 27}
+      \range{pages}{13}
+    \endentry
+    \entry{weber2019anti}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{10}{}{%
+        {{hash=6bb78152533f89075b5b8e43bd44d08c}{%
+           family={Weber},
+           familyi={W\bibinitperiod},
+           given={Mark},
+           giveni={M\bibinitperiod}}}%
+        {{hash=8b2a01da020e4238fd1fb0aa33b15025}{%
+           family={Domeniconi},
+           familyi={D\bibinitperiod},
+           given={Giacomo},
+           giveni={G\bibinitperiod}}}%
+        {{hash=462b9875edc01eaeb449c83985f3dea5}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Jiali},
+           giveni={J\bibinitperiod}}}%
+        {{hash=fcedc7869faa8bbd7672fd3a34cf201e}{%
+           family={Weidele},
+           familyi={W\bibinitperiod},
+           given={Daniel\bibnamedelimb Karl\bibnamedelima I},
+           giveni={D\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim I\bibinitperiod}}}%
+        {{hash=f1ddc2fd2ab86b86db3824d4b2592e75}{%
+           family={Bellei},
+           familyi={B\bibinitperiod},
+           given={Claudio},
+           giveni={C\bibinitperiod}}}%
+        {{hash=bc689d0fffa88922a738452dba8ce4f3}{%
+           family={Novotny},
+           familyi={N\bibinitperiod},
+           given={Toyotaro},
+           giveni={T\bibinitperiod}}}%
+        {{hash=55caeec45d31fb17e999109ca704c77a}{%
+           family={Kilpatrick},
+           familyi={K\bibinitperiod},
+           given={Charles},
+           giveni={C\bibinitperiod}}}%
+        {{hash=c01ba337246b2952fa00a9a3b915b8d9}{%
+           family={Yampolskiy},
+           familyi={Y\bibinitperiod},
+           given={Aldo},
+           giveni={A\bibinitperiod}}}%
+        {{hash=ac860ed3e3f932af89500ef95d1b7c41}{%
+           family={Pentyala},
+           familyi={P\bibinitperiod},
+           given={Kanti},
+           giveni={K\bibinitperiod}}}%
+        {{hash=7cb88ad85c267191446adf2fbd905d7f}{%
+           family={Reimer},
+           familyi={R\bibinitperiod},
+           given={Brien},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{40e55d5b84ad81ea60ec6d633a1be9c8}
+      \strng{fullhash}{ba6fe8c486c2b3e2025e2665aaaf6a8d}
+      \strng{fullhashraw}{ba6fe8c486c2b3e2025e2665aaaf6a8d}
+      \strng{bibnamehash}{40e55d5b84ad81ea60ec6d633a1be9c8}
+      \strng{authorbibnamehash}{40e55d5b84ad81ea60ec6d633a1be9c8}
+      \strng{authornamehash}{40e55d5b84ad81ea60ec6d633a1be9c8}
+      \strng{authorfullhash}{ba6fe8c486c2b3e2025e2665aaaf6a8d}
+      \strng{authorfullhashraw}{ba6fe8c486c2b3e2025e2665aaaf6a8d}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{KDD Workshop on Anomaly Detection in Finance}
+      \field{title}{Anti-money laundering in bitcoin: Experimenting with graph convolutional networks for financial forensics}
+      \field{year}{2019}
+    \endentry
+    \entry{kipf2017semi}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=26d8bcbda6afaf96334bf47c8fb88a75}{%
+           family={Kipf},
+           familyi={K\bibinitperiod},
+           given={Thomas\bibnamedelima N},
+           giveni={T\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=53d2880ad8047b61cdae2c6b2803e763}{%
+           family={Welling},
+           familyi={W\bibinitperiod},
+           given={Max},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{e04e5808dc0d0ec733212b81e1f8c78a}
+      \strng{fullhash}{e04e5808dc0d0ec733212b81e1f8c78a}
+      \strng{fullhashraw}{e04e5808dc0d0ec733212b81e1f8c78a}
+      \strng{bibnamehash}{e04e5808dc0d0ec733212b81e1f8c78a}
+      \strng{authorbibnamehash}{e04e5808dc0d0ec733212b81e1f8c78a}
+      \strng{authornamehash}{e04e5808dc0d0ec733212b81e1f8c78a}
+      \strng{authorfullhash}{e04e5808dc0d0ec733212b81e1f8c78a}
+      \strng{authorfullhashraw}{e04e5808dc0d0ec733212b81e1f8c78a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Conference on Learning Representations (ICLR)}
+      \field{title}{Semi-supervised classification with graph convolutional networks}
+      \field{year}{2017}
+    \endentry
+    \entry{goodfellow2016deep}{book}{}{}
+      \name{author}{3}{}{%
+        {{hash=5d2585c11210cf1d4512e6e0a03ec315}{%
+           family={Goodfellow},
+           familyi={G\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+        {{hash=40a8e4774982146adc2688546f54efb2}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Yoshua},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=ccec1ccd2e1aa86960eb2e872c6b7020}{%
+           family={Courville},
+           familyi={C\bibinitperiod},
+           given={Aaron},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {MIT Press}%
+      }
+      \strng{namehash}{d17e6557c5836d2d978179999ea1037f}
+      \strng{fullhash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{fullhashraw}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{bibnamehash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{authorbibnamehash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{authornamehash}{d17e6557c5836d2d978179999ea1037f}
+      \strng{authorfullhash}{3ae53fe582e8a815b118d26947eaa326}
+      \strng{authorfullhashraw}{3ae53fe582e8a815b118d26947eaa326}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Deep Learning}
+      \field{year}{2016}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

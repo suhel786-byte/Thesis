@@ -1,0 +1,98 @@
+\chapter{Introduction}
+\label{Chapter1}
+
+\section{Background}
+In recent years, distributed computing has undergone a fundamental shift with the emergence of blockchain technology. Originating from the conceptualization of Bitcoin by Satoshi Nakamoto in 2008 \cite{nakamoto2008bitcoin}, blockchain has evolved from a peer-to-peer digital currency framework into a foundational infrastructure for decentralized, trustless, and immutable transactions across diverse application domains. At its core, a blockchain is a distributed, append-only ledger maintained collectively by network nodes and secured through cryptographic principles. Unlike centralized databases that depend on trusted intermediaries, blockchain networks establish consensus algorithmically \cite{zheng2017overview}.
+
+The introduction of smart contracts, popularized by the Ethereum platform \cite{buterin2014next, wood2014ethereum}, enabled programmable state transitions through the Ethereum Virtual Machine (EVM). This advancement supported decentralized applications (DApps) and decentralized finance (DeFi), but also increased operational complexity. Because contract execution consumes computational resources, Ethereum coordinates network usage through gas fees. Transactions that fail due to out-of-gas exceptions, runtime errors, or consensus conflicts still consume gas, reducing network efficiency and user trust \cite{conti2018survey}.
+
+Ethereum operates as a transaction-based state machine:
+\begin{equation}
+    \sigma_{t+1} = \Upsilon(\sigma_t, T)
+    \label{eq:state_transition}
+\end{equation}
+where $\sigma_t$ denotes the state at time $t$, $T$ represents a block of transactions, and $\Upsilon$ is the state transition function. Transactions may originate from Externally Owned Accounts (EOAs) or contract accounts and are validated through consensus before permanent ledger insertion \cite{zheng2017overview}.
+
+Figure~\ref{fig:transaction_lifecycle} illustrates the end-to-end transaction pipeline from wallet creation to block formation, including common rejection points.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diag.png}
+    \caption{End-to-end blockchain transaction flow from client wallet creation through application, cryptographic, network, validation, and consensus layers to final block formation. Dashed rejection paths indicate possible failure points including invalid signatures, gas limit violations, and consensus conflicts.}
+    \label{fig:transaction_lifecycle}
+\end{figure}
+
+Failure modes include out-of-gas exceptions, contract reverts, signature or nonce errors, and consensus rejection. Reliable identification of such failures is essential for blockchain security auditing, fraud monitoring, and operational reliability \cite{chen2024recent, li2020survey}.
+
+\section{Problem Statement}
+Given an Ethereum transaction dataset $\mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i=1}^N$, where each transaction $\mathbf{x}_i \in \mathbb{R}^d$ is described by $d$ transactional attributes and $y_i \in \{0,1\}$ denotes success ($0$) or failure ($1$), the objective is to learn a classification function:
+\begin{equation}
+    f: \mathbb{R}^d \rightarrow [0,1]
+    \label{eq:classification_function}
+\end{equation}
+that estimates the probability of transaction failure. In this study, $N = 9{,}841$ and $d = 51$. The learning problem is constrained by:
+\begin{enumerate}
+    \item high-dimensional, non-linear feature interactions among transactional attributes;
+    \item severe class imbalance, where failed transactions are substantially fewer than successful ones;
+    \item the need for automated feature learning without extensive manual engineering; and
+    \item the requirement for high minority-class recall in security-sensitive monitoring scenarios.
+\end{enumerate}
+
+\section{Motivation}
+Traditional rule-based and classical machine learning approaches depend heavily on manual feature engineering and often underperform on complex tabular blockchain logs. Although Graph Neural Networks (GNNs) can model relational structure, their graph construction and update cost limit real-time deployment at transaction level \cite{ahmed2022handling, li2023graph}. Deep convolutional models can learn hierarchical representations from structured inputs \cite{kim2021convolutional}, while gradient boosting methods such as XGBoost provide strong decision boundaries on tabular features \cite{chen2016xgboost}. A hybrid design that combines both paradigms is therefore motivated for Ethereum transaction failure classification \cite{xu2023cnn}.
+
+\section{Research Gap}
+Existing studies in blockchain anomaly detection exhibit four recurring limitations:
+\begin{enumerate}
+    \item dependence on manual feature engineering in classical machine learning pipelines;
+    \item insufficient treatment of class imbalance in many experimental evaluations;
+    \item high computational overhead of graph-based models for transaction-level classification; and
+    \item limited use of hybrid deep learning and ensemble architectures tailored to Ethereum transaction failure analysis.
+\end{enumerate}
+Although hybrid CNN--XGBoost frameworks have been explored in financial fraud detection \cite{xu2023cnn, zhang2023ethereum}, their application to Ethereum transaction failure classification under imbalanced tabular data remains insufficiently examined. This research addresses that gap.
+
+\section{Aim and Objectives}
+\subsection{Aim}
+The aim of this thesis is to design, implement, and evaluate a hybrid 1D-CNN--XGBoost framework for accurate and reliable classification of Ethereum transaction failures.
+
+\subsection{Objectives}
+The specific objectives are:
+\begin{enumerate}
+    \item to develop an automated preprocessing pipeline incorporating median imputation, z-score normalization, and SMOTE-based class balancing \cite{chawla2002smote};
+    \item to design a 1D-CNN feature extractor that learns compact latent representations from transactional features;
+    \item to integrate the learned embeddings with an XGBoost classifier for final binary classification;
+    \item to evaluate batch-size sensitivity and comparative performance against classical, deep learning, and graph-based baselines; and
+    \item to analyze practical implications, limitations, and reproducibility of the proposed framework.
+\end{enumerate}
+
+\subsection{Research Questions}
+This study addresses the following research questions:
+\begin{enumerate}
+    \item \textbf{RQ1}: How can hierarchical feature representations be learned automatically from tabular blockchain transaction logs?
+    \item \textbf{RQ2}: To what extent does integrating 1D-CNN with XGBoost improve accuracy, precision, and recall over standalone models?
+    \item \textbf{RQ3}: How do batch size and SMOTE affect optimization stability and minority-class sensitivity?
+\end{enumerate}
+
+\section{Major Contributions}
+The principal contributions of this thesis are:
+\begin{itemize}
+    \item \textbf{Hybrid Architecture}: A 1D-CNN--XGBoost pipeline combining automated convolutional feature extraction with gradient-boosted classification.
+    \item \textbf{Structured Preprocessing}: A reproducible workflow using median imputation, z-score standardization, and training-set SMOTE.
+    \item \textbf{Batch-Size Sensitivity Analysis}: Empirical evaluation across batch sizes 16, 32, 64, and 128, with batch size 64 achieving 100.00\% recall.
+    \item \textbf{Comprehensive Benchmarking}: Comparison against Logistic Regression, SVM, Random Forest, standalone XGBoost, LSTM, standalone CNN, and GNN, with peak accuracy of 99.75\% and AUC of 0.9999.
+\end{itemize}
+
+\section{Scope and Limitations}
+This research is limited to binary classification of Ethereum transaction failures using a static public dataset of 9,841 records and 51 features. Preprocessing is restricted to median imputation, z-score standardization, and SMOTE on the training partition. Evaluation is conducted offline using accuracy, precision, recall, F1-score, and AUC; live node deployment is outside the current scope.
+
+The study does not model temporal drift in gas markets, cross-chain generalization, or multi-class failure taxonomy. Results therefore reflect dataset-specific Ethereum mainnet behaviour and should be interpreted accordingly.
+
+\section{Organization of the Thesis}
+The thesis is organized as follows:
+\begin{itemize}
+    \item \textbf{Chapter 2} reviews blockchain transaction analysis, machine learning and deep learning approaches, hybrid models, comparative literature, and research direction.
+    \item \textbf{Chapter 3} presents the proposed methodology, mathematical formulation, algorithms, and implementation details.
+    \item \textbf{Chapter 4} reports experimental setup, classification results, comparative analysis, discussion, threats to validity, and reproducibility summary.
+    \item \textbf{Chapter 5} concludes the study, discusses practical implications, and outlines future research directions.
+    \item \textbf{Appendices} provide feature descriptions, hyperparameters, confusion matrix values, model architecture details, and a reproducibility checklist.
+\end{itemize}

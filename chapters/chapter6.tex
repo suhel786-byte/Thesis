@@ -1,0 +1,27 @@
+\chapter{Conclusion}
+\label{Chapter6}
+
+\section{Summary of the Study}
+This thesis has presented a hybrid deep learning framework for classifying transaction failures and anomalies in blockchain networks, specifically the Ethereum platform. Transaction failures, which can occur due to out-of-gas exceptions, contract reverts, and consensus conflicts, present challenges for network reliability, gas efficiency, and security. Identifying and classifying these failures is difficult due to imbalanced datasets, high-dimensional transactional logs, and non-linear feature interactions.
+
+To address these challenges, we developed a hybrid architecture combining a 1D Convolutional Neural Network (1D-CNN) and Extreme Gradient Boosting (XGBoost) \cite{xu2023cnn, chen2016xgboost}. The 1D-CNN is trained as an automated feature extractor, learning latent transactional representations and projecting them into a 64-dimensional embedding space. These embeddings are then passed to an optimized XGBoost classifier, which models non-linear decision boundaries to output the final classification. To stabilize gradient propagation and prevent majority-class bias, we implemented a preprocessing pipeline incorporating z-score standardization and SMOTE oversampling \cite{chawla2002smote}.
+
+\section{Summary of Major Contributions}
+The main contributions of this work are summarized as follows:
+\begin{itemize}
+    \item \textbf{Hybrid Pipeline Integration}: We integrated a 1D-CNN and an XGBoost classifier, combining the representation learning capabilities of deep convolutional networks with the classification performance of tree ensembles. This architecture avoids manual feature engineering and improves classification performance compared to standalone models.
+    \item \textbf{Class Imbalance Mitigation}: We applied SMOTE to balance the training set (increasing the sample count to 12,258), helping the model learn more generalizable boundaries for the minority class of failed transactions.
+    \item \textbf{Empirical Sensitivity Analysis}: We analyzed the sensitivity of the model to the training batch size parameter. The results showed that intermediate batch sizes (32 and 64) optimize gradient updates, with a batch size of 64 achieving a recall of 100.00\% (zero False Negatives).
+    \item \textbf{Performance Benchmarking}: We compared the proposed hybrid model against several baseline classifiers (Logistic Regression, SVM, Random Forest, standalone XGBoost, LSTM, standalone CNN, and GNN), showing that the hybrid architecture consistently outperforms existing methods, achieving a peak accuracy of 99.75\% and an AUC of 0.9999.
+\end{itemize}
+
+\section{Key Findings}
+The empirical results lead to three main conclusions:
+\begin{enumerate}
+    \item \textbf{Automated Feature Extraction is Effective}: Using a 1D-CNN to extract latent representations captures transactional correlations more effectively than classical, manual feature engineering.
+    \item \textbf{Tree Ensembles Improve Neural Classifiers}: Standalone CNNs with dense softmax layers can perform poorly on structured tabular logs. Replacing the softmax head with an optimized XGBoost engine improves classification accuracy and recall.
+    \item \textbf{Batch Size Affects Minority Sensitivity}: The batch size parameter directly influences the model's sensitivity to transaction failures. Selecting a batch size of 64 eliminates False Negatives, which is critical for security-sensitive blockchain applications.
+\end{enumerate}
+
+\section{Concluding Remarks}
+Ensuring transaction reliability is a key factor in building trust and efficiency in decentralized networks. This research shows that combining deep representation learning with regularized tree ensembles provides an accurate, scalable, and computationally efficient pipeline for transaction classification. The proposed hybrid framework offers a methodology for monitoring network activity, auditing smart contracts, and improving the reliability of blockchain-based financial systems.

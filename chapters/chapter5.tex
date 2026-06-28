@@ -1,0 +1,46 @@
+\chapter{Conclusion}
+\label{Chapter5}
+
+\section{Summary of the Research}
+This thesis investigated automated classification of Ethereum transaction failures using a hybrid 1D-CNN--XGBoost framework. Transaction failures arising from gas exhaustion, contract reverts, and validation errors affect network reliability, user cost, and security monitoring. The study addressed high-dimensional tabular data, severe class imbalance, and the need for high minority-class recall.
+
+The developed methodology integrates median imputation, z-score normalization, training-set SMOTE \cite{chawla2002smote}, 1D-CNN feature extraction, and XGBoost classification \cite{xu2023cnn, chen2016xgboost}. On a dataset of 9,841 Ethereum transactions, the framework achieved 99.75\% accuracy, 99.54\% recall, 99.43\% F1-score, and AUC of 0.9999. Batch size 64 eliminated false negatives on the test set.
+
+\section{Summary of Contributions}
+The principal contributions are:
+\begin{itemize}
+    \item a hybrid deep learning and ensemble architecture for Ethereum transaction failure classification;
+    \item a reproducible preprocessing and training pipeline with imbalance-aware learning;
+    \item empirical batch-size sensitivity analysis demonstrating security-oriented recall optimization; and
+    \item comprehensive benchmarking against classical, deep learning, and graph-based baselines.
+\end{itemize}
+
+\section{Impact of the Study}
+The results demonstrate that combining convolutional representation learning with gradient boosting provides a scalable and accurate approach to blockchain transaction monitoring. The framework offers a practical foundation for reliability analysis in decentralized financial systems without modifying the underlying research findings or experimental metrics reported in Chapter~\ref{Chapter4}.
+
+\section{Practical Implications}
+The proposed methodology has direct relevance to multiple application domains:
+\begin{itemize}
+    \item \textbf{Cryptocurrency exchanges}: Pre-screening withdrawal and contract interactions for likely failures before settlement.
+    \item \textbf{Fraud detection}: Flagging anomalous transaction patterns associated with failed or suspicious activity.
+    \item \textbf{Blockchain analytics}: Supporting large-scale forensic review of account-level transaction behaviour.
+    \item \textbf{Smart contract auditing}: Identifying transactions likely to revert or exhaust gas during execution.
+    \item \textbf{Real-time monitoring}: Deployment on node clients or mempool analysis services for proactive alerts.
+    \item \textbf{Financial institutions and Web3 platforms}: Integrating failure-risk scoring into wallet interfaces and decentralized application workflows.
+\end{itemize}
+
+\section{Future Work}
+Several directions can extend this research:
+\begin{itemize}
+    \item \textbf{Graph Neural Networks}: Incorporating address--transaction graph structure for relational fraud modelling \cite{li2023graph}.
+    \item \textbf{Transformers}: Evaluating attention-based encoders for long-range feature dependencies in transaction logs.
+    \item \textbf{Explainable AI}: Applying SHAP or LIME to interpret CNN embeddings and XGBoost decision paths.
+    \item \textbf{Federated Learning}: Training across institutions without centralizing sensitive transaction data.
+    \item \textbf{Real-time deployment}: Integrating the model with stream processors (e.g., Kafka, Flink) for mempool-level inference.
+    \item \textbf{Online learning}: Updating normalization and model parameters under temporal drift in gas and network congestion.
+    \item \textbf{Cross-chain analysis}: Evaluating transferability to Layer-2 rollups and alternative smart contract platforms.
+    \item \textbf{Edge deployment}: Quantization and distillation for resource-constrained node environments.
+\end{itemize}
+
+\section{Concluding Remarks}
+This research shows that a carefully designed hybrid CNN--XGBoost pipeline can classify Ethereum transaction failures with high accuracy and recall while maintaining computational practicality. The study preserves the original experimental findings and contributes a structured, reproducible framework for blockchain reliability analysis suitable for academic examination and future publication-oriented refinement.

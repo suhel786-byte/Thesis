@@ -1,0 +1,164 @@
+% Appendix A: Feature Descriptions
+\chapter{Feature Descriptions}
+\label{app:features}
+
+The Ethereum transaction dataset contains 9,841 records and 51 transactional features. Table~\ref{tab:dataset_features} lists key features, data types, and descriptions. Complete feature names are provided in the dataset documentation.
+
+\begin{longtable}{p{5.8cm}p{1.8cm}p{6.0cm}}
+\caption{Key features in the Ethereum transaction dataset.}
+\label{tab:dataset_features}\\
+\toprule
+\textbf{Feature Name} & \textbf{Type} & \textbf{Description} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Feature Name} & \textbf{Type} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{Avg\_min\_between\_sent\_tnx} & Float & Average minutes between sent transactions \\
+\texttt{Avg\_min\_between\_received\_tnx} & Float & Average minutes between received transactions \\
+\texttt{Time\_Diff\_between\_first\_and\_last} & Float & Minutes between first and last transaction \\
+\texttt{Sent\_tnx} & Integer & Total sent transactions \\
+\texttt{Received\_tnx} & Integer & Total received transactions \\
+\texttt{Number\_of\_Created\_Contracts} & Integer & Contract creation transactions \\
+\texttt{Unique\_Received\_From\_Addresses} & Integer & Unique sender addresses \\
+\texttt{Unique\_Sent\_To\_Addresses} & Integer & Unique recipient addresses \\
+\texttt{Min\_Value\_Received} & Float & Minimum Ether received \\
+\texttt{Max\_Value\_Received} & Float & Maximum Ether received \\
+\texttt{Avg\_Value\_Received} & Float & Average Ether received \\
+\texttt{Min\_Value\_Sent} & Float & Minimum Ether sent \\
+\texttt{Max\_Value\_Sent} & Float & Maximum Ether sent \\
+\texttt{Avg\_Value\_Sent} & Float & Average Ether sent \\
+\texttt{Total\_Ether\_Sent} & Float & Total Ether sent \\
+\texttt{Total\_Ether\_Received} & Float & Total Ether received \\
+\texttt{Total\_Ether\_Balance} & Float & Current Ether balance \\
+\texttt{Total\_ERC20\_token\_transfers} & Integer & ERC-20 transfer count \\
+\texttt{Unique\_Sent\_Addresses\_Token} & Integer & Unique token recipient addresses \\
+\texttt{Unique\_Rec\_Addresses\_Token} & Integer & Unique token sender addresses \\
+\texttt{Min\_Val\_Received\_Token} & Float & Minimum token received \\
+\texttt{Max\_Val\_Received\_Token} & Float & Maximum token received \\
+\texttt{Avg\_Val\_Received\_Token} & Float & Average token received \\
+\texttt{Min\_Val\_Sent\_Token} & Float & Minimum token sent \\
+\texttt{Max\_Val\_Sent\_Token} & Float & Maximum token sent \\
+\texttt{Avg\_Val\_Sent\_Token} & Float & Average token sent \\
+\bottomrule
+\end{longtable}
+
+% Appendix B: Hyperparameters
+\chapter{Hyperparameters}
+\label{app:hyperparameters}
+
+Table~\ref{tab:app_cnn_hyper} and Table~\ref{tab:app_xgb_hyper} list the complete 1D-CNN and XGBoost hyperparameters used in the experiments.
+
+\begin{table}[H]
+\centering
+\caption{Complete 1D-CNN model and training hyperparameters.}
+\label{tab:app_cnn_hyper}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Input dimension & $46 \times 1$ \\
+Conv layer 1 & 64 filters, kernel 3, stride 1 \\
+Conv layer 2 & 128 filters, kernel 3, stride 1 \\
+Activation & ReLU \\
+Batch normalization & After each convolution \\
+Max pooling & Size 2 \\
+Dropout & 0.3 \\
+Embedding dimension & 64 \\
+Optimizer & Adam \\
+Learning rate & $1 \times 10^{-4}$ \\
+Loss & Binary cross-entropy \\
+Epochs & 20 \\
+Batch sizes evaluated & 16, 32, 64, 128 \\
+Weight initialization & Glorot uniform \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Complete XGBoost hyperparameters.}
+\label{tab:app_xgb_hyper}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Booster & gbtree \\
+Estimators & 150 \\
+Max depth & 6 \\
+Learning rate & 0.05 \\
+Subsample & 0.8 \\
+Colsample by tree & 0.8 \\
+Objective & binary:logistic \\
+Metric & logloss \\
+L1 ($\alpha$) & 0.1 \\
+L2 ($\lambda$) & 1.0 \\
+Min child weight & 1 \\
+Scale pos weight & 1.0 (SMOTE-balanced) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Appendix C: Confusion Matrix Values
+\chapter{Confusion Matrix Values}
+\label{app:confusion_matrices}
+
+Table~\ref{tab:app_confusion} reports confusion matrix counts for all evaluated batch sizes on the 1,969-sample test set.
+
+\begin{table}[H]
+\centering
+\caption{Complete confusion matrix values across batch configurations.}
+\label{tab:app_confusion}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\textbf{Batch ($B$)} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{TP} \\
+\midrule
+16 & 1529 & 3 & 8 & 429 \\
+32 & 1539 & 3 & 2 & 425 \\
+64 & 1533 & 5 & 0 & 431 \\
+128 & 1528 & 3 & 7 & 431 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Appendix D: CNN Architecture
+\chapter{Complete CNN Architecture}
+\label{app:cnn_architecture}
+
+The 1D-CNN feature extractor follows this layer sequence:
+\begin{enumerate}
+    \item Input: transaction vector reshaped to $46 \times 1$
+    \item Conv1D(64, kernel=3) + BatchNorm + ReLU + MaxPool(2)
+    \item Conv1D(128, kernel=3) + BatchNorm + ReLU + Dropout(0.3)
+    \item Flatten
+    \item Dense(64, ReLU) --- embedding layer
+    \item Dense(1, sigmoid) --- used during CNN pre-training only
+\end{enumerate}
+After training, the embedding layer output is passed to XGBoost for final classification.
+
+% Appendix E: XGBoost Parameters
+\chapter{XGBoost Parameters}
+\label{app:xgboost_params}
+
+XGBoost operates on 64-dimensional CNN embeddings. Training minimizes the regularized objective in Equation~\eqref{eq:xgboost_objective} (Chapter~\ref{Chapter3}) using binary logistic loss. Tree depth, learning rate, and regularization values are listed in Appendix~\ref{app:hyperparameters}.
+
+% Appendix F: Reproducibility Checklist
+\chapter{Reproducibility Checklist}
+\label{app:reproducibility}
+
+\begin{itemize}
+    \item \textbf{Dataset}: Ethereum mainnet transaction logs, 9,841 instances, 51 raw features, 46 processed features
+    \item \textbf{Libraries}: Python 3.10.12, TensorFlow 2.12.0, Keras 2.12.0, XGBoost 1.7.6, Scikit-learn 1.3.0
+    \item \textbf{Hardware}: Intel Xeon W-2245, NVIDIA RTX A4000, 64 GB RAM, Ubuntu 22.04 LTS
+    \item \textbf{Software}: CUDA 11.8, cuDNN 8.6.0
+    \item \textbf{Random seed}: 42 (NumPy, TensorFlow, XGBoost)
+    \item \textbf{Hyperparameters}: See Appendices~\ref{app:hyperparameters} and~\ref{app:xgboost_params}
+    \item \textbf{Optimizer}: Adam, learning rate $10^{-4}$
+    \item \textbf{Epochs}: 20
+    \item \textbf{Batch sizes}: 16, 32, 64, 128
+    \item \textbf{Validation split}: 80:20 stratified hold-out; SMOTE on training set only
+\end{itemize}

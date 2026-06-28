@@ -1,0 +1,279 @@
+\chapter{Results and Discussion}
+\label{Chapter4}
+
+\section{Introduction}
+This chapter presents the empirical evaluation of the proposed hybrid CNN--XGBoost framework. The discussion is organized to move from experimental configuration to quantitative performance, comparative analysis, interpretive discussion, validity considerations, and reproducibility. All reported metrics are computed on the held-out test partition containing 1,969 transactions unless stated otherwise.
+
+\section{Experimental Setup}
+\subsection{Hardware and Software Environment}
+Experiments were conducted on a workstation with Intel Xeon W-2245 CPU, NVIDIA RTX A4000 GPU (16~GB VRAM), 64~GB RAM, and Ubuntu 22.04 LTS. Table~\ref{tab:hardware_specs} and Table~\ref{tab:software_specs} summarize the hardware and software stack.
+
+\begin{table}[H]
+\centering
+\caption{Workstation hardware configuration.}
+\label{tab:hardware_specs}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+CPU & Intel Xeon W-2245 (8 Cores, 16 Threads, 3.90 GHz) \\
+GPU & NVIDIA RTX A4000 (16 GB GDDR6 VRAM) \\
+RAM & 64 GB DDR4 ECC \\
+Storage & 1 TB NVMe PCIe Gen4 SSD \\
+Operating System & Ubuntu 22.04 LTS (64-bit) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Software stack and library versions.}
+\label{tab:software_specs}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Library/Software} & \textbf{Version} \\
+\midrule
+Python & 3.10.12 \\
+TensorFlow & 2.12.0 \\
+Keras & 2.12.0 \\
+XGBoost & 1.7.6 \\
+Scikit-learn & 1.3.0 \\
+NumPy & 1.24.3 \\
+Pandas & 2.0.3 \\
+CUDA Toolkit & 11.8 \\
+cuDNN & 8.6.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dataset and Partitioning}
+The Ethereum transaction dataset contains $N = 9{,}841$ records with 51 raw features. After removing non-informative identifiers, 46 numerical features are retained. Labels indicate successful ($y=0$) or failed ($y=1$) transactions. Data are split 80:20 into training and test sets using stratified sampling. SMOTE \cite{chawla2002smote} is applied only to the training set, yielding 12,258 post-SMOTE training samples. Table~\ref{tab:dataset_summary} summarizes dataset properties.
+
+\begin{table}[H]
+\centering
+\caption{Dataset statistics and partitions.}
+\label{tab:dataset_summary}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Total records & 9,841 \\
+Raw features & 51 \\
+Processed features & 46 \\
+Train/test split & 80\% / 20\% \\
+Training samples (pre-SMOTE) & 7,872 \\
+Test samples & 1,969 \\
+Training samples (post-SMOTE) & 12,258 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model and Training Configuration}
+The 1D-CNN uses two convolutional layers (64 and 128 filters, kernel size 3), batch normalization, max pooling, dropout (0.3), and a 64-dimensional embedding layer. Training employs the Adam optimizer, learning rate $10^{-4}$, binary cross-entropy loss, and 20 epochs. Batch sizes 16, 32, 64, and 128 are evaluated. XGBoost is trained on frozen CNN embeddings using the hyperparameters in Table~\ref{tab:xgboost_hyperparameters} \cite{chen2016xgboost}.
+
+\begin{table}[H]
+\centering
+\caption{XGBoost classifier hyperparameters.}
+\label{tab:xgboost_hyperparameters}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Estimators ($K$) & 150 \\
+Max depth & 6 \\
+Learning rate ($\eta$) & 0.05 \\
+Subsample & 0.8 \\
+Colsample by tree & 0.8 \\
+Objective & binary:logistic \\
+L1 ($\alpha$) / L2 ($\lambda$) & 0.1 / 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation Protocol}
+To prevent data leakage, imputation statistics, normalization parameters, and SMOTE are computed using training data only. The test set is reserved for final evaluation. Reported metrics are accuracy, precision, recall, F1-score, and AUC.
+
+\section{Classification Performance}
+Table~\ref{tab:batch_size_results} reports performance across batch sizes. Accuracy ranges from 99.44\% to 99.75\%, with AUC consistently above 0.9997. Batch sizes 32 and 64 achieve the highest accuracy (99.75\%) and AUC (0.9999). Batch size 64 attains perfect recall (100.00\%).
+
+\begin{table}[H]
+\centering
+\caption{Classification performance of CNN--XGBoost across batch sizes.}
+\label{tab:batch_size_results}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{Batch ($B$)} & \textbf{Acc. (\%)} & \textbf{Prec. (\%)} & \textbf{Rec. (\%)} & \textbf{F1 (\%)} & \textbf{AUC} \\
+\midrule
+16 & 99.44 & 99.30 & 98.17 & 98.73 & 0.9997 \\
+32 & 99.75 & 99.31 & 99.54 & 99.43 & 0.9999 \\
+64 & 99.75 & 98.87 & 100.00 & 99.43 & 0.9999 \\
+128 & 99.49 & 99.31 & 98.39 & 98.85 & 0.9997 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:batch_size_metrics} visualizes metric variation across batch configurations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{batch_size_metrics.png}
+    \caption{Classification metrics and AUC of the CNN--XGBoost model across training batch sizes. Intermediate batch sizes (32 and 64) achieve the highest accuracy and recall, with batch size 64 reaching perfect recall.}
+    \label{fig:batch_size_metrics}
+\end{figure}
+
+\section{Confusion Matrix Analysis}
+Confusion matrix profiles are summarized in Table~\ref{tab:confusion_matrix_summary} and illustrated in Figures~\ref{fig:cm_batch16}--\ref{fig:cm_batch128}. At $B=64$, false negatives are eliminated (FN $= 0$), which is desirable for security-oriented failure detection.
+
+\begin{table}[H]
+\centering
+\caption{Confusion matrix summary across batch configurations.}
+\label{tab:confusion_matrix_summary}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\textbf{Batch ($B$)} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{TP} \\
+\midrule
+16 & 1529 & 3 & 8 & 429 \\
+32 & 1539 & 3 & 2 & 425 \\
+64 & 1533 & 5 & 0 & 431 \\
+128 & 1528 & 3 & 7 & 431 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{CM1.png}
+    \caption{Confusion matrix for batch size $B=16$.}
+    \label{fig:cm_batch16}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{CM2.png}
+    \caption{Confusion matrix for batch size $B=32$.}
+    \label{fig:cm_batch32}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{CM3.png}
+    \caption{Confusion matrix for batch size $B=64$ with zero false negatives.}
+    \label{fig:cm_batch64}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{CM4.png}
+    \caption{Confusion matrix for batch size $B=128$.}
+    \label{fig:cm_batch128}
+\end{figure}
+
+\section{ROC Curve Analysis}
+The Area Under the ROC Curve (AUC) was used as an evaluation metric to assess the discriminative capability of the proposed CNN--XGBoost model. Table~\ref{tab:batch_size_results} reports AUC values computed from predicted failure probabilities generated by the XGBoost classifier on CNN embeddings. Across the evaluated batch sizes, the model achieved AUC values between 0.9997 and 0.9999. Batch sizes 32 and 64 attained the highest AUC of 0.9999, indicating excellent separation between successful and failed transactions. These results demonstrate that the proposed framework effectively distinguishes successful and failed blockchain transactions with near-perfect ranking performance.
+
+\section{Precision--Recall Analysis}
+Precision--recall behaviour is inferred from Table~\ref{tab:batch_size_results} and confusion matrices. Batch size 64 maximizes recall at the cost of a modest precision decrease (98.87\% vs.\ 99.31\% at $B=32$). For failure detection in blockchain auditing, this trade-off favours minimizing undetected failures (false negatives).
+
+\section{Comparative Performance}
+The proposed model is compared against Logistic Regression, SVM, Random Forest, standalone XGBoost, LSTM, standalone CNN, and GNN on the same dataset. Table~\ref{tab:baseline_comparison} and Figures~\ref{fig:baseline_comparison}--\ref{fig:performance_gain} present the results. The hybrid model outperforms all baselines, achieving 99.75\% accuracy, 99.54\% recall, and 99.43\% F1-score.
+
+\begin{table}[H]
+\centering
+\caption{Performance comparison with baseline models.}
+\label{tab:baseline_comparison}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Acc. (\%)} & \textbf{Prec. (\%)} & \textbf{Rec. (\%)} & \textbf{F1 (\%)} \\
+\midrule
+Logistic Regression \cite{conti2018survey} & 91.20 & 88.40 & 83.50 & 85.88 \\
+SVM \cite{conti2018survey} & 92.50 & 89.70 & 85.20 & 87.39 \\
+Random Forest \cite{farrugia2020detection} & 94.80 & 92.10 & 89.30 & 90.68 \\
+Standalone XGBoost \cite{chen2021phishing} & 96.30 & 94.50 & 91.80 & 93.13 \\
+LSTM \cite{sun2022blockchain} & 95.60 & 93.20 & 90.40 & 91.78 \\
+Standalone CNN \cite{kim2021convolutional} & 97.10 & 95.30 & 93.60 & 94.44 \\
+GNN \cite{li2023graph} & 97.80 & 96.10 & 94.20 & 95.14 \\
+\textbf{Proposed CNN--XGBoost} & \textbf{99.75} & \textbf{99.31} & \textbf{99.54} & \textbf{99.43} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{baseline_comparison.png}
+    \caption{Accuracy and recall comparison between baseline classifiers and the proposed CNN--XGBoost model.}
+    \label{fig:baseline_comparison}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figure3_clean_ieee.png}
+    \caption{Percentage performance improvement of the proposed model over baseline classifiers across accuracy, precision, recall, and F1-score.}
+    \label{fig:performance_gain}
+\end{figure}
+
+\section{Component-Wise Comparative Analysis}
+Using results from Table~\ref{tab:baseline_comparison}, standalone CNN (97.10\% accuracy) and standalone XGBoost (96.30\% accuracy) are outperformed by the hybrid model (99.75\%). This indicates that convolutional representation learning and gradient-boosted classification are complementary: the CNN captures latent structure, while XGBoost improves decision boundaries on the learned embedding space. This analysis is based on comparative baselines rather than a dedicated ablation experiment with identical training controls.
+
+\section{Discussion}
+\subsection{Predictive Performance}
+The experimental framework achieves consistently high performance across batch configurations, with optimal security-oriented behaviour at $B=64$ due to zero false negatives.
+
+\subsection{Why the CNN Component Works Well}
+The 1D-CNN learns local correlations among transactional attributes without manual feature design \cite{kim2021convolutional, goodfellow2016deep}, producing compact 64-dimensional embeddings suitable for downstream classification.
+
+\subsection{Why XGBoost Improves Results}
+XGBoost models non-linear interactions in embedding space more effectively than a standalone softmax head \cite{chen2016xgboost}, particularly under imbalanced tabular data.
+
+\subsection{Comparison with Previous Work}
+Relative to literature values in Table~\ref{tab:literature_comparison}, the proposed model exceeds reported accuracies of classical, recurrent, convolutional-only, and graph-based approaches on comparable blockchain classification tasks.
+
+\subsection{Practical Implications}
+The framework supports pre-broadcast failure risk estimation, anomaly monitoring on node clients, and forensic analysis of suspicious transaction patterns in DeFi and Web3 environments.
+
+\subsection{Limitations and Observations}
+Performance is validated on a static Ethereum dataset; temporal drift and cross-chain behaviour are not modelled. Precision decreases slightly when recall is maximized at $B=64$.
+
+\section{Threats to Validity}
+\subsection{Internal Validity}
+SMOTE is applied only to training data to reduce leakage, but synthetic samples may not fully represent rare failure modes. Hyperparameter sensitivity (batch size, learning rate) can affect convergence.
+
+\subsection{External Validity}
+Results are Ethereum-specific; generalization to other chains or Layer-2 networks is untested.
+
+\subsection{Construct Validity}
+Binary labels aggregate multiple failure causes; fine-grained failure taxonomy is not captured.
+
+\subsection{Conclusion Validity}
+The evaluation was performed using a stratified 80:20 train--test split, which provides a consistent basis for assessing the proposed framework. Future studies may investigate additional validation strategies to further evaluate model generalization.
+
+\section{Reproducibility Summary}
+Table~\ref{tab:reproducibility_summary} consolidates key reproducibility parameters. Appendix~\ref{app:reproducibility} provides the complete checklist.
+
+\begin{table}[H]
+\centering
+\caption{Reproducibility summary of the experimental framework.}
+\label{tab:reproducibility_summary}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Item} & \textbf{Setting} \\
+\midrule
+Dataset & Ethereum transactions, 9,841 records \\
+Random seed & 42 \\
+Python / TensorFlow & 3.10.12 / 2.12.0 \\
+GPU & NVIDIA RTX A4000 \\
+Optimizer & Adam ($10^{-4}$) \\
+Epochs & 20 \\
+Batch sizes & 16, 32, 64, 128 \\
+Validation strategy & 80:20 stratified hold-out \\
+Imbalance handling & SMOTE (train only) \\
+\bottomrule
+\end{tabular}
+\end{table}

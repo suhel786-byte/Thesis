@@ -1,0 +1,180 @@
+\chapter{Proposed Methodology}
+\label{Chapter3}
+
+\section{Problem Formulation}
+Given dataset $\mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i=1}^{N}$ with $\mathbf{x}_i \in \mathbb{R}^{d}$ and binary labels $y_i \in \{0,1\}$, the hybrid model learns a two-stage mapping:
+\begin{equation}
+    \hat{y}_i = \mathcal{M}_{\text{XGB}}\big(\mathcal{F}_{\text{CNN}}(\mathbf{x}_i)\big),
+    \label{eq:hybrid_mapping}
+\end{equation}
+where $\mathcal{F}_{\text{CNN}}$ extracts a 64-dimensional embedding and $\mathcal{M}_{\text{XGB}}$ outputs the failure probability. Training minimizes binary cross-entropy on the CNN stage and log-loss on the XGBoost stage using embeddings from the frozen CNN.
+
+\section{System Architecture Overview}
+The proposed hybrid CNN-XGBoost framework is designed to classify Ethereum transaction failures and anomalies. The framework combines automated deep representation learning with regularized ensemble trees. As shown in the methodology pipeline (Figure~\ref{fig:methodology_pipeline}), the system consists of three sequential modules:
+\begin{enumerate}
+    \item \textbf{Data Purification and Preprocessing}: Removes non-informative variables, applies median imputation for missing values, standardizes numerical features, and handles class imbalance using SMOTE.
+    \item \textbf{1D-CNN Feature Extraction}: Learns hierarchical transaction patterns from the processed input vectors and projects them into a low-dimensional dense embedding space.
+    \item \textbf{XGBoost Classification}: Uses the extracted embeddings to train a gradient-boosted decision tree ensemble for final transaction classification.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[node distance=1.5cm, auto, >=stealth, 
+        block/.style={rectangle, draw, fill=green!10, text width=3cm, text centered, rounded corners, minimum height=0.8cm, font=\small},
+        line/.style={draw, ->, thick}]
+        
+        \node [block] (input) {Raw Transaction Logs (51 Features)};
+        \node [block, below of=input] (clean) {Data Cleaning \& Normalization};
+        \node [block, below of=clean] (smote) {SMOTE Class Balancing};
+        \node [block, below of=smote] (cnn) {1D-CNN Feature Extractor};
+        \node [block, below of=cnn] (embed) {64-D Latent Embedding};
+        \node [block, below of=embed] (xgb) {XGBoost Classifier};
+        \node [block, below of=xgb] (output) {Prediction: Success / Failure};
+        
+        \path [line] (input) -- (clean);
+        \path [line] (clean) -- (smote);
+        \path [line] (smote) -- (cnn);
+        \path [line] (cnn) -- (embed);
+        \path [line] (embed) -- (xgb);
+        \path [line] (xgb) -- (output);
+    \end{tikzpicture}
+    \caption{Proposed hybrid CNN-XGBoost framework pipeline for transaction classification.}
+    \label{fig:methodology_pipeline}
+\end{figure}
+
+\section{Data Preprocessing and Normalization}
+Raw Ethereum transaction records contain non-informative transactional variables that can introduce bias or noise. Attributes like wallet addresses (`from`, `to` fields), transaction hashes, and block numbers are filtered out. Missing feature values are imputed using median imputation to minimize the influence of outliers. 
+
+To stabilize gradient propagation and improve model convergence, z-score standardization is applied to all numerical attributes. The standardized value $\tilde{x}_{ij}$ of feature $j$ for transaction $i$ is defined as:
+\begin{equation}
+    \tilde{x}_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}
+    \label{eq:z_score}
+\end{equation}
+where $x_{ij}$ represents the raw attribute value, and $\mu_j$ and $\sigma_j$ represent the mean and standard deviation of feature $j$, respectively:
+\begin{equation}
+    \mu_j = \frac{1}{N}\sum_{i=1}^N x_{ij}
+\end{equation}
+\begin{equation}
+    \sigma_j = \sqrt{\frac{1}{N}\sum_{i=1}^N (x_{ij} - \mu_j)^2}
+\end{equation}
+
+\section{Synthetic Minority Oversampling Technique (SMOTE)}
+Because the number of failed transactions in real-world blockchain networks is significantly smaller than successful ones, training a classifier on the raw dataset can result in majority-class bias. To address this class imbalance, we apply SMOTE exclusively to the training partition \cite{chawla2002smote}. 
+
+For each minority sample $\mathbf{x}_i$, the algorithm computes its $k$-nearest neighbors within the minority class \cite{chawla2002smote}. A neighbor $\mathbf{x}_{zi}$ is randomly selected, and a synthetic instance $\mathbf{x}_{\text{syn}}$ is generated as:
+\begin{equation}
+    \mathbf{x}_{\text{syn}} = \mathbf{x}_i + \lambda (\mathbf{x}_{zi} - \mathbf{x}_i)
+    \label{eq:smote}
+\end{equation}
+where $\lambda \in [0,1]$ is a uniform random variable. This increases minority-class representation, helping the model learn more generalizable decision boundaries.
+
+\section{1D-CNN Feature Extraction Architecture}
+One-dimensional Convolutional Neural Networks are suited for tabular data because they can capture localized patterns and feature correlations without manual feature engineering \cite{kim2021convolutional, goodfellow2016deep}. The standardized feature vector is reshaped into a 1D tensor $\mathbf{X} \in \mathbb{R}^{d \times 1}$.
+
+The network consists of stacked convolutional layers. The 1D convolution operation for kernel $j$ in layer $l$ is defined as:
+\begin{equation}
+    h_j^{(l)} = \text{ReLU}\left( \sum_i \mathbf{W}_{ij}^{(l)} * h_i^{(l-1)} + b_j^{(l)} \right)
+    \label{eq:convolution}
+\end{equation}
+where $\mathbf{W}_{ij}^{(l)}$ represents the filter weights, $*$ denotes the 1D convolution operator, $b_j^{(l)}$ is the bias, and $\text{ReLU}$ is the Rectified Linear Unit activation function:
+\begin{equation}
+    \text{ReLU}(z) = \max(0, z)
+    \label{eq:relu}
+\end{equation}
+
+To reduce dimensionality and capture translation-invariant patterns, a max-pooling layer is applied. The max-pooling operation with filter size $f$ and stride $s$ is defined as:
+\begin{equation}
+    p_k = \max(h_{k \cdot s : k \cdot s + f - 1})
+    \label{eq:maxpool}
+\end{equation}
+
+To prevent overfitting, a dropout layer is applied, which randomly sets a fraction $r$ of the activations to zero during training:
+\begin{equation}
+    \text{Dropout}(p_k) = \begin{cases}
+        0 & \text{with probability } r \\
+        \frac{p_k}{1-r} & \text{with probability } 1-r
+    \end{cases}
+    \label{eq:dropout}
+\end{equation}
+
+The final convolutional feature maps are flattened and passed through a dense layer to generate a low-dimensional latent representation $\phi_i \in \mathbb{R}^{64}$:
+\begin{equation}
+    \phi_i = \text{ReLU}(\mathbf{W}_{\text{dense}} \cdot \text{Flatten}(\mathbf{p}) + \mathbf{b}_{\text{dense}})
+    \label{eq:embedding}
+\end{equation}
+This 64-dimensional embedding vector $\phi_i$ captures the transactional characteristics of input $\mathbf{x}_i$, serving as the feature set for downstream classification.
+
+\section{Extreme Gradient Boosting (XGBoost) Classifier}
+Instead of relying on a standard dense layer and sigmoid activation, the hybrid model uses XGBoost for classification \cite{chen2016xgboost}. XGBoost is a scalable tree-boosting system that sequentially trains regression trees to minimize a regularized objective function.
+
+Given the extracted feature embeddings $\Phi = \{\phi_i\}_{i=1}^N$ and transaction labels $\{y_i\}_{i=1}^N$, the prediction at step $t$ is updated as:
+\begin{equation}
+    \hat{y}_i^{(t)} = \hat{y}_i^{(t-1)} + \eta f_t(\phi_i)
+    \label{eq:xgboost_prediction}
+\end{equation}
+where $\eta$ is the learning rate and $f_t$ is the regression tree learned at iteration $t$. The objective function optimized during training is:
+\begin{equation}
+    \mathcal{L}^{(t)} = \sum_{i=1}^N \ell\left(y_i, \hat{y}_i^{(t-1)} + f_t(\phi_i)\right) + \Omega(f_t)
+    \label{eq:xgboost_objective}
+\end{equation}
+where $\ell$ is the loss function, and $\Omega(f_t)$ is the regularization term that penalizes tree complexity to prevent overfitting:
+\begin{equation}
+    \Omega(f_t) = \gamma T_t + \frac{1}{2}\lambda \sum_{j=1}^{T_t} w_j^2
+    \label{eq:xgboost_regularization}
+\end{equation}
+Here, $T_t$ represents the number of leaves in tree $f_t$, $w_j$ represents the leaf weights, and $\gamma$ and $\lambda$ are regularization parameters. For binary transaction classification, we use the binary cross-entropy loss:
+\begin{equation}
+    \ell(y_i, \hat{y}_i) = - [y_i \log(\hat{y}_i) + (1-y_i) \log(1-\hat{y}_i)]
+    \label{eq:bce_loss}
+\end{equation}
+
+The final output is computed by applying the sigmoid function to the boosted score:
+\begin{equation}
+    P(y_i = 1 | \mathbf{x}_i) = \frac{1}{1 + \exp(-\hat{y}_i^{(K)})}
+    \label{eq:sigmoid}
+\end{equation}
+
+\section{Algorithmic Pipeline and Complexity Analysis}
+The training and inference procedures of our hybrid CNN-XGBoost pipeline are detailed in Algorithms \ref{alg:training} and \ref{alg:inference}.
+
+\begin{algorithm}[H]
+\caption{Hybrid CNN-XGBoost Training Pipeline}
+\label{alg:training}
+\begin{algorithmic}[1]
+\Require Labeled dataset $\mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i=1}^N$, epochs $E$, batch size $B$, learning rate $\eta$
+\Ensure Trained 1D-CNN feature extractor $\mathcal{F}_{\text{CNN}}$, trained XGBoost classifier $\mathcal{M}_{\text{XGB}}$
+\State Filter out non-informative identifiers (hashes, wallet addresses).
+\State Perform median imputation for missing values in $\mathcal{D}$.
+\State Compute feature means $\mu_j$ and standard deviations $\sigma_j$; normalize features using Eq. \ref{eq:z_score}.
+\State Partition dataset into training set $\mathcal{D}_{\text{train}}$ and validation set $\mathcal{D}_{\text{val}}$ (80:20 split).
+\State Apply SMOTE (Eq. \ref{eq:smote}) to $\mathcal{D}_{\text{train}}$ to generate balanced dataset $\mathcal{D}_{\text{train}}^{\text{balanced}}$.
+\For{epoch = 1 \textbf{to} $E$}
+    \State Train $\mathcal{F}_{\text{CNN}}$ on batches of size $B$ from $\mathcal{D}_{\text{train}}^{\text{balanced}}$ using BCE loss and Adam optimizer.
+\EndFor
+\State Freeze the parameters of the trained $\mathcal{F}_{\text{CNN}}$.
+\State Extract dense embedding vectors $\Phi_{\text{train}} = \{\mathcal{F}_{\text{CNN}}(\mathbf{x}_i) | \mathbf{x}_i \in \mathcal{D}_{\text{train}}^{\text{balanced}}\}$.
+\State Train the XGBoost model $\mathcal{M}_{\text{XGB}}$ on embedding features $\Phi_{\text{train}}$ and labels $y$ by minimizing Eq. \ref{eq:xgboost_objective}.
+\State \Return $\mathcal{F}_{\text{CNN}}$, $\mathcal{M}_{\text{XGB}}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Hybrid CNN-XGBoost Inference Pipeline}
+\label{alg:inference}
+\begin{algorithmic}[1]
+\Require Unlabeled transaction test sample $\mathbf{x}_{\text{test}}$, trained $\mathcal{F}_{\text{CNN}}$, trained $\mathcal{M}_{\text{XGB}}$
+\Ensure Prediction label $\hat{y}_{\text{test}} \in \{0, 1\}$
+\State Normalize $\mathbf{x}_{\text{test}}$ using parameters $\mu_j$ and $\sigma_j$ from training.
+\State Reshape $\mathbf{x}_{\text{test}}$ into a 1D tensor of dimensions $d \times 1$.
+\State Extract dense embedding: $\phi_{\text{test}} \gets \mathcal{F}_{\text{CNN}}(\mathbf{x}_{\text{test}})$.
+\State Predict raw classification score: $s_{\text{test}} \gets \mathcal{M}_{\text{XGB}}(\phi_{\text{test}})$.
+\State Compute transaction failure probability $p \gets \sigma(s_{\text{test}})$.
+\If{$p \geq 0.5$}
+    \State \Return $\hat{y}_{\text{test}} \gets 1$ (Transaction Failure)
+\Else
+    \State \Return $\hat{y}_{\text{test}} \gets 0$ (Transaction Success)
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+The computational complexity of the hybrid model is split into two phases: feature extraction and tree-boosting classification. For an input vector of dimension $d$, the 1D-CNN feature extractor requires $O(\sum_l F_l \cdot C_{l-1} \cdot C_l)$ operations, where $F_l$ is the filter size, and $C_{l-1}$ and $C_l$ are the channel sizes of layer $l$. Since these dimensions are fixed after training, feature extraction runs in $O(d)$ time. For XGBoost, the tree construction complexity at each step is $O(K \cdot d_{\text{embed}} \cdot N \log N)$, where $K$ is the number of trees and $d_{\text{embed}} = 64$ is the embedding dimension. Once trained, inference for a single transaction runs in $O(K \cdot D)$ time, where $D$ is the maximum depth of the trees. This structure allows the hybrid pipeline to maintain low computational latency during execution.

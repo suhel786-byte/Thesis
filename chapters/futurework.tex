@@ -1,0 +1,41 @@
+\chapter{Future Work}
+\label{FutureWork}
+
+\section{Introduction}
+While the proposed hybrid CNN-XGBoost framework demonstrates high performance on the Ethereum transaction dataset, several areas remain open for future research. This chapter outlines key research directions, focusing on real-world deployment challenges, model generalizability, and advanced model interpretability.
+
+\section{Real-Time Transaction Stream Processing}
+The current framework is designed for offline, batch evaluation on static transaction logs. When deployed in a production environment, the model must process real-time transaction streams from live Ethereum client nodes (such as Geth or Nethermind). This presents several engineering and latency challenges:
+\begin{itemize}
+    \item \textbf{Dynamic Feature Update}: The model must update statistical normalization parameters ($\mu_j, \sigma_j$) dynamically as network gas prices and transaction volumes shift.
+    \item \textbf{Throughput Optimization}: The pipeline must handle high transaction rates during periods of network congestion without introducing significant validation latency.
+    \item \textbf{Streaming Data Pipelines}: Future research should focus on integrating the hybrid model with stream processing frameworks (such as Apache Kafka or Flink) to evaluate incoming transactions in the mempool before block insertion.
+\end{itemize}
+
+\section{Domain Shift and Cross-Chain Evaluation}
+The dataset used in this study represents transaction patterns specific to the Ethereum mainnet. However, transaction behaviors vary across different blockchain architectures. Future work should evaluate the generalizability of the hybrid model across other platforms:
+\begin{enumerate}
+    \item \textbf{Layer 2 Scaling Solutions}: Evaluating model performance on optimistic and zero-knowledge rollups (e.g., Arbitrum, Optimism, zkSync), which feature different gas fee models and execution speeds.
+    \item \textbf{Alternative Layer 1 Blockchains}: Porting the framework to alternative smart contract networks (such as BNB Chain, Avalanche, and Solana) to assess the impact of higher throughput and different consensus mechanisms on transaction patterns.
+    \item \textbf{Domain Adaptation Techniques}: Implementing transfer learning and domain adaptation algorithms to fine-tune the 1D-CNN feature extractor on new networks with minimal labeled data.
+\end{enumerate}
+
+\section{Detailed Classification of Failure Modes}
+This study treats failure detection as a binary classification task. In practice, transaction failures arise from multiple distinct underlying causes, including out-of-gas exceptions, contract reverts, signature issues, or security exploits (such as reentrancy or oracle manipulation). Future work should focus on:
+\begin{itemize}
+    \item \textbf{Multi-Class Classification}: Extending the model to categorize transactions into specific failure modes, providing more actionable feedback to developers and network auditors.
+    \item \textbf{Exploit Classification}: Training the network to distinguish benign validation failures (e.g., user error in gas setting) from malicious exploits, helping identify security threats in real time.
+\end{itemize}
+
+\section{Advanced Explainability and Model Auditing}
+The hybrid model combines neural feature extraction with a decision tree classifier, making the end-to-end decision process complex. Integrating Post-hoc Explainable AI (XAI) techniques, such as SHAP (SHapley Additive exPlanations) or LIME, can help audit the model's predictions. 
+
+By analyzing the Shapley values of the latent dimensions, researchers can trace how raw transactional inputs map to specific decision branches in the XGBoost ensemble. This would allow developers to verify whether the model is focusing on relevant features (like gas price discrepancies or contract interaction frequencies) or relying on spurious correlations.
+
+\section{Edge Node Deployment and Model Optimization}
+Deploying deep learning models on standard blockchain nodes (which may run on resource-constrained consumer hardware or edge devices) requires optimizing computational efficiency. Future research should investigate:
+\begin{itemize}
+    \item \textbf{Model Quantization}: Converting the 1D-CNN weights from 32-bit floating-point numbers to 8-bit integers (INT8) to reduce memory usage and accelerate inference.
+    \item \textbf{Knowledge Distillation}: Training a smaller student network to mimic the feature representation of the 1D-CNN, reducing computation costs while maintaining classification accuracy.
+    \item \textbf{Hardware Acceleration}: Designing lightweight implementations optimized for CPU-only inference or edge TPU devices, allowing node operators to run the classifier without dedicated GPUs.
+\end{itemize}

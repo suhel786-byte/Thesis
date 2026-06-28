@@ -1,0 +1,20 @@
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces End-to-end blockchain transaction flow from client wallet creation through application, cryptographic, network, validation, and consensus layers to final block formation. Dashed rejection paths indicate possible failure points including invalid signatures, gas limit violations, and consensus conflicts.}}{2}{figure.caption.11}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Proposed hybrid CNN-XGBoost framework pipeline for transaction classification.}}{13}{figure.caption.12}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Classification metrics and AUC of the CNN--XGBoost model across training batch sizes. Intermediate batch sizes (32 and 64) achieve the highest accuracy and recall, with batch size 64 reaching perfect recall.}}{22}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Confusion matrix for batch size $B=16$.}}{23}{figure.caption.20}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Confusion matrix for batch size $B=32$.}}{23}{figure.caption.21}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Confusion matrix for batch size $B=64$ with zero false negatives.}}{24}{figure.caption.22}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Confusion matrix for batch size $B=128$.}}{24}{figure.caption.23}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Accuracy and recall comparison between baseline classifiers and the proposed CNN--XGBoost model.}}{26}{figure.caption.25}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Percentage performance improvement of the proposed model over baseline classifiers across accuracy, precision, recall, and F1-score.}}{26}{figure.caption.26}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
